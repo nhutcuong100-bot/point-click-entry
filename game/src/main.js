@@ -160,6 +160,20 @@ Ferry.loseGame = function () {
 Ferry.applyStaging = function () {
   var params = new URLSearchParams(window.location.search);
   var shot = params.get('shot');
+  var dusk = params.get('dusk');
+  if (dusk) {
+    // Test hook: start the game with a short dusk clock, to prove the
+    // lose path end to end without waiting out the full 150 seconds.
+    var s0 = Ferry.state;
+    document.getElementById('title-overlay').hidden = true;
+    s0.phase = 'play';
+    s0.startedAt = Date.now();
+    s0.secondsLeft = parseInt(dusk, 10) || 3;
+    Ferry.say('BRIM', 'Lamp’s dark, Moss. No light, no sailing — and the ferry leaves at dusk.');
+    Ferry.renderAll();
+    Ferry.startClock();
+    return;
+  }
   if (!shot) return;
   var s = Ferry.state;
   document.getElementById('title-overlay').hidden = true;

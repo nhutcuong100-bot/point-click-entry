@@ -1,0 +1,189 @@
+{
+  "items": [
+    "alpha",
+    "beta",
+    "gamma"
+  ],
+  "votes": [
+    {
+      "a": "alpha",
+      "b": "beta",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 90019,
+      "judge": "jA",
+      "pair_id": "alpha-vs-beta-jA",
+      "swapped": false
+    },
+    {
+      "a": "alpha",
+      "b": "beta",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 90019,
+      "judge": "jB",
+      "pair_id": "alpha-vs-beta-jB",
+      "swapped": false
+    },
+    {
+      "a": "alpha",
+      "b": "beta",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 90019,
+      "judge": "jC",
+      "pair_id": "alpha-vs-beta-jC",
+      "swapped": false
+    },
+    {
+      "a": "beta",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 90019,
+      "len_b": 51924,
+      "judge": "jA",
+      "pair_id": "alpha-vs-beta-jA",
+      "swapped": true
+    },
+    {
+      "a": "beta",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 90019,
+      "len_b": 51924,
+      "judge": "jB",
+      "pair_id": "alpha-vs-beta-jB",
+      "swapped": true
+    },
+    {
+      "a": "beta",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 90019,
+      "len_b": 51924,
+      "judge": "jC",
+      "pair_id": "alpha-vs-beta-jC",
+      "swapped": true
+    },
+    {
+      "a": "alpha",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 22260,
+      "judge": "jA",
+      "pair_id": "alpha-vs-gamma-jA",
+      "swapped": false
+    },
+    {
+      "a": "alpha",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 22260,
+      "judge": "jB",
+      "pair_id": "alpha-vs-gamma-jB",
+      "swapped": false
+    },
+    {
+      "a": "alpha",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 51924,
+      "len_b": 22260,
+      "judge": "jC",
+      "pair_id": "alpha-vs-gamma-jC",
+      "swapped": false
+    },
+    {
+      "a": "gamma",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 51924,
+      "judge": "jA",
+      "pair_id": "alpha-vs-gamma-jA",
+      "swapped": true
+    },
+    {
+      "a": "gamma",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 51924,
+      "judge": "jB",
+      "pair_id": "alpha-vs-gamma-jB",
+      "swapped": true
+    },
+    {
+      "a": "gamma",
+      "b": "alpha",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 51924,
+      "judge": "jC",
+      "pair_id": "alpha-vs-gamma-jC",
+      "swapped": true
+    },
+    {
+      "a": "beta",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 90019,
+      "len_b": 22260,
+      "judge": "jA",
+      "pair_id": "beta-vs-gamma-jA",
+      "swapped": false
+    },
+    {
+      "a": "beta",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 90019,
+      "len_b": 22260,
+      "judge": "jB",
+      "pair_id": "beta-vs-gamma-jB",
+      "swapped": false
+    },
+    {
+      "a": "beta",
+      "b": "gamma",
+      "winner": "a",
+      "len_a": 90019,
+      "len_b": 22260,
+      "judge": "jC",
+      "pair_id": "beta-vs-gamma-jC",
+      "swapped": false
+    },
+    {
+      "a": "gamma",
+      "b": "beta",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 90019,
+      "judge": "jA",
+      "pair_id": "beta-vs-gamma-jA",
+      "swapped": true
+    },
+    {
+      "a": "gamma",
+      "b": "beta",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 90019,
+      "judge": "jB",
+      "pair_id": "beta-vs-gamma-jB",
+      "swapped": true
+    },
+    {
+      "a": "gamma",
+      "b": "beta",
+      "winner": "b",
+      "len_a": 22260,
+      "len_b": 90019,
+      "judge": "jC",
+      "pair_id": "beta-vs-gamma-jC",
+      "swapped": true
+    }
+  ]
+}
