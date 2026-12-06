@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss and the Last Ferry — a point and click game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="scene-wrap">
+    <svg id="scene" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="A riverside dock at dusk: a lantern post, a tide chest in the reeds, a ferryman beside his boat.">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b1b4a"/>
+          <stop offset="0.45" stop-color="#7a2f4d"/>
+          <stop offset="0.75" stop-color="#c65a2e"/>
+          <stop offset="1" stop-color="#f2a541"/>
+        </linearGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8863a"/>
+          <stop offset="0.35" stop-color="#5d3a52"/>
+          <stop offset="1" stop-color="#241a3d"/>
+        </linearGradient>
+        <linearGradient id="dockwood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5a33"/>
+          <stop offset="1" stop-color="#5d3a1e"/>
+        </linearGradient>
+        <radialGradient id="lampglow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.95"/>
+          <stop offset="0.45" stop-color="#ffb84d" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ferryhull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b3a24"/>
+          <stop offset="1" stop-color="#3c1f14"/>
+        </linearGradient>
+      </defs>
+
+      <!-- dusk sky -->
+      <rect x="0" y="0" width="1280" height="330" fill="url(#sky)"/>
+      <circle cx="985" cy="150" r="52" fill="#ffd98a" opacity="0.9"/>
+      <circle cx="985" cy="150" r="78" fill="#ffd98a" opacity="0.18"/>
+      <ellipse cx="260" cy="90" rx="120" ry="20" fill="#4a2a5e" opacity="0.55"/>
+      <ellipse cx="330" cy="110" rx="90" ry="15" fill="#5d3566" opacity="0.5"/>
+      <ellipse cx="760" cy="70" rx="140" ry="18" fill="#4a2a5e" opacity="0.45"/>
+      <ellipse cx="1150" cy="120" rx="110" ry="16" fill="#5d3566" opacity="0.45"/>
+      <!-- gull -->
+      <path d="M300 118 q14 -12 28 0 q14 -12 28 0" stroke="#1e1430" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M360 92 q10 -9 20 0 q10 -9 20 0" stroke="#1e1430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <!-- far bank: hills and treeline -->
+      <path d="M0 300 L140 240 L260 292 L420 232 L560 296 L720 246 L900 300 L1060 252 L1280 296 L1280 330 L0 330 Z"
+            fill="#3a2140"/>
+      <path d="M0 320 Q80 292 160 316 T320 312 T480 318 T640 310 T800 318 T960 312 T1120 318 T1280 312 L1280 340 L0 340 Z"
+            fill="#2a1633"/>
+      <path d="M60 318 l10 -26 8 26 Z M120 316 l9 -22 8 22 Z M700 312 l10 -26 8 26 Z M760 314 l9 -22 8 22 Z M1120 312 l10 -26 8 26 Z"
+            fill="#1e1030"/>
+
+      <!-- river -->
+      <rect x="0" y="330" width="1280" height="130" fill="url(#river)"/>
+      <g stroke="#f2a541" stroke-width="3" stroke-linecap="round" opacity="0.55">
+        <line x1="120" y1="360" x2="240" y2="360"/>
+        <line x1="420" y1="385" x2="560" y2="385"/>
+        <line x1="700" y1="355" x2="800" y2="355"/>
+        <line x1="60" y1="410" x2="170" y2="410"/>
+        <line x1="900" y1="405" x2="1060" y2="405"/>
+        <line x1="1080" y1="375" x2="1180" y2="375"/>
+      </g>
+      <g stroke="#ffd98a" stroke-width="2" stroke-linecap="round" opacity="0.35">
+        <line x1="300" y1="440" x2="380" y2="440"/>
+        <line x1="820" y1="435" x2="920" y2="435"/>
+      </g>
+      <!-- lamp reflection on the water, only when lit -->
+      <g id="lampReflection" opacity="0">
+        <rect x="862" y="330" width="36" height="130" fill="#ffcf6e" opacity="0.35"/>
+        <rect x="848" y="360" width="64" height="8" fill="#ffe9a8" opacity="0.5"/>
+        <rect x="852" y="400" width="56" height="6" fill="#ffe9a8" opacity="0.35"/>
+      </g>
+
+      <!-- ferry boat, right side -->
+      <g id="ferry">
+        <path d="M1010 470 L1240 470 L1210 520 L1040 520 Z" fill="url(#ferryhull)"/>
+        <rect x="1030" y="448" width="150" height="24" rx="4" fill="#7a4526"/>
+        <rect x="1060" y="420" width="90" height="28" rx="4" fill="#5d3a1e"/>
+        <rect x="1080" y="430" width="18" height="14" fill="#ffd98a" opacity="0.85"/>
+        <rect x="1112" y="430" width="18" height="14" fill="#ffd98a" opacity="0.85"/>
+        <line x1="1180" y1="448" x2="1180" y2="392" stroke="#3c1f14" stroke-width="6"/>
+        <path d="M1180 392 L1230 448 L1180 448 Z" fill="#d8c9a3" opacity="0.9"/>
+        <circle cx="1040" cy="496" r="7" fill="#2a1633"/>
+        <circle cx="1120" cy="496" r="7" fill="#2a1633"/>
+        <circle cx="1190" cy="496" r="7" fill="#2a1633"/>
+      </g>
+
+      <!-- dock planks, foreground -->
+      <g id="dock">
+        <polygon points="0,460 1280,460 1280,560 0,560" fill="url(#dockwood)"/>
+        <g stroke="#3c2410" stroke-width="3" opacity="0.8">
+          <line x1="0" y1="486" x2="1280" y2="486"/>
+          <line x1="0" y1="514" x2="1280" y2="514"/>
+          <line x1="0" y1="540" x2="1280" y2="540"/>
+        </g>
+        <g stroke="#2a1608" stroke-width="2" opacity="0.6">
+          <line x1="160" y1="460" x2="160" y2="560"/>
+          <line x1="420" y1="460" x2="420" y2="560"/>
+          <line x1="680" y1="460" x2="680" y2="560"/>
+          <line x1="940" y1="460" x2="940" y2="560"/>
+          <line x1="1180" y1="460" x2="1180" y2="560"/>
+        </g>
+        <rect x="30" y="440" width="26" height="120" fill="#4a2c14"/>
+        <rect x="620" y="440" width="26" height="120" fill="#4a2c14"/>
+        <rect x="1220" y="440" width="26" height="120" fill="#4a2c14"/>
+      </g>
+
+      <!-- rope coil on the dock -->
+      <g stroke="#c9a86a" stroke-width="4" fill="none" opacity="0.9">
+        <circle cx="330" cy="530" r="22"/>
+        <circle cx="330" cy="530" r="14"/>
+        <circle cx="330" cy="530" r="6"/>
+      </g>
+
+      <!-- tide chest in the reeds, left -->
+      <g id="chest">
+        <rect x="150" y="492" width="110" height="56" rx="6" fill="#6b4423"/>
+        <rect x="150" y="492" width="110" height="18" rx="6" fill="#8a5a33"/>
+        <rect x="196" y="492" width="18" height="56" fill="#c9a86a"/>
+        <circle cx="205" cy="522" r="6" fill="#ffd98a"/>
+        <g id="chestLid" opacity="1">
+          <path d="M150 496 Q205 470 260 496 L260 506 Q205 484 150 506 Z" fill="#7a4a26"/>
+        </g>
+      </g>
+      <!-- reeds around the chest -->
+      <g stroke="#3f6b2f" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M120 548 Q112 500 118 470"/>
+        <path d="M140 548 Q138 496 146 462"/>
+        <path d="M280 548 Q286 500 278 466"/>
+        <path d="M300 548 Q306 502 300 472"/>
+        <path d="M100 548 Q92 510 98 486"/>
+      </g>
+      <g fill="#7a4a26">
+        <ellipse cx="146" cy="456" rx="5" ry="14"/>
+        <ellipse cx="278" cy="460" rx="5" ry="14"/>
+      </g>
+
+      <!-- lantern post, the focal point -->
+      <g id="lantern">
+        <circle id="lampGlow" cx="880" cy="392" r="120" fill="url(#lampglow)" opacity="0"/>
+        <rect x="872" y="392" width="16" height="150" fill="#2a1608"/>
+        <path d="M856 392 L904 392 L896 372 L864 372 Z" fill="#1e1030"/>
+        <rect id="lampGlass" x="864" y="330" width="32" height="44" rx="6" fill="#3a2a4a" stroke="#1e1030" stroke-width="3"/>
+        <path d="M858 330 L902 330 L894 312 L866 312 Z" fill="#1e1030"/>
+        <circle cx="880" cy="352" r="7" fill="#ffd98a" id="lampFlame" opacity="0"/>
+        <rect x="868" y="540" width="24" height="12" fill="#3c2410"/>
+      </g>
+
+      <!-- Moss, the player character, standing on the dock -->
+      <g id="moss">
+        <ellipse cx="560" cy="548" rx="26" ry="6" fill="#000" opacity="0.3"/>
+        <path d="M546 548 L540 486 Q540 470 560 468 Q580 470 580 486 L574 548 Z" fill="#2e6b4f"/>
+        <path d="M540 486 L528 516 L542 520 L550 492 Z" fill="#2e6b4f"/>
+        <path d="M580 486 L592 516 L578 520 L570 492 Z" fill="#26583f"/>
+        <circle cx="560" cy="456" r="13" fill="#e8b98a"/>
+        <path d="M544 452 Q560 428 576 452 Q574 438 560 436 Q546 438 544 452 Z" fill="#3a2a1a"/>
+        <path d="M548 452 Q560 442 572 452 L570 460 Q560 452 550 460 Z" fill="#2e6b4f"/>
+        <rect x="576" y="500" width="16" height="20" rx="3" fill="#8a5a33"/>
+        <rect x="578" y="504" width="12" height="4" fill="#c9a86a"/>
+        <line x1="552" y1="548" x2="550" y2="530" stroke="#1e1030" stroke-width="5" stroke-linecap="round"/>
+        <line x1="568" y1="548" x2="570" y2="530" stroke="#1e1030" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Brim, the ferryman, beside his boat -->
+      <g id="brim">
+        <ellipse cx="1010" cy="548" rx="28" ry="6" fill="#000" opacity="0.3"/>
+        <path d="M996 548 L990 478 Q990 462 1010 460 Q1030 462 1030 478 L1024 548 Z" fill="#4a2c5e"/>
+        <path d="M990 478 L976 512 L992 516 L1000 486 Z" fill="#4a2c5e"/>
+        <path d="M1030 478 L1044 512 L1028 516 L1020 486 Z" fill="#3c2350"/>
+        <circle cx="1010" cy="448" r="13" fill="#d8a97e"/>
+        <ellipse cx="1010" cy="436" rx="26" ry="6" fill="#2a1608"/>
+        <path d="M994 436 Q1010 412 1026 436 L1022 438 Q1010 420 998 438 Z" fill="#2a1608"/>
+        <path d="M1002 448 q8 4 16 0" stroke="#5d3a1e" stroke-width="2" fill="none"/>
+        <line x1="1002" y1="548" x2="1000" y2="528" stroke="#1e1030" stroke-width="5" stroke-linecap="round"/>
+        <line x1="1018" y1="548" x2="1020" y2="528" stroke="#1e1030" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- reeds, right edge -->
+      <g stroke="#3f6b2f" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M1260 548 Q1254 500 1262 470"/>
+        <path d="M1240 548 Q1236 506 1244 478"/>
+      </g>
+    </svg>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-title">MOSS AND THE LAST FERRY</div>
+      <div id="hud-center">
+        <div id="dusk-label">DUSK IN <span id="dusk-secs">150</span>s</div>
+        <div id="dusk-bar"><div id="dusk-fill"></div></div>
+      </div>
+      <div id="hud-right">
+        <span id="coin-count" title="River coins">◉ 5</span>
+        <span id="score-count" title="Score">★ 0</span>
+        <button id="mute-btn" type="button" title="Mute (M)">♪</button>
+        <button id="restart-btn" type="button" title="Restart (R)">↺</button>
+      </div>
+    </div>
+    <div id="law-banner">ONE LAW: THE FERRY LEAVES AT DUSK. LIGHT THE LAMP, PAY THE TOLL.</div>
+
+    <!-- hotspots -->
+    <button class="hotspot" id="hs-lantern" type="button" data-hotspot="lantern"
+            style="left:66.5%;top:52%" aria-label="Lantern post">
+      <span class="hs-ring"></span><span class="hs-label">Lantern</span>
+    </button>
+    <button class="hotspot" id="hs-chest" type="button" data-hotspot="chest"
+            style="left:13%;top:82%" aria-label="Tide chest">
+      <span class="hs-ring"></span><span class="hs-label">Tide Chest</span>
+    </button>
+    <button class="hotspot" id="hs-brim" type="button" data-hotspot="brim"
+            style="left:77%;top:72%" aria-label="Ferryman Brim">
+      <span class="hs-ring"></span><span class="hs-label">Ferryman Brim</span>
+    </button>
+    <div id="cursor-hint"></div>
+
+    <!-- title overlay -->
+    <div id="title-overlay">
+      <h1>Moss and the Last Ferry</h1>
+      <p class="tagline">A point-and-click tale of one lamp, one toll, and the last boat home.</p>
+      <p class="law">ONE LAW: THE FERRY LEAVES AT DUSK.<br>LIGHT THE LAMP, PAY THE TOLL.</p>
+      <p class="how">Click the scene to explore. Pick an object below, then click where it belongs.
+      Keys: 1 / 2 pick objects, Tab moves between hotspots, Enter uses one.</p>
+      <button id="start-btn" type="button">Begin — the ferry leaves soon</button>
+    </div>
+
+    <!-- toll decision box -->
+    <div id="decision-box" hidden>
+      <h2>The toll</h2>
+      <p id="decision-text">Brim holds out his palm. “Three coins, keeper — or the compass, if coin is dear.”</p>
+      <div class="choice-row">
+        <button id="choice-coins" type="button">
+          <span class="choice-key">1</span>
+          <span class="choice-name">Pay 3 coins</span>
+          <span class="choice-price">Coins 5 → 2 · keep the compass · +300 if kept</span>
+        </button>
+        <button id="choice-compass" type="button">
+          <span class="choice-key">2</span>
+          <span class="choice-name">Trade the brass compass</span>
+          <span class="choice-price">Keep all 5 coins · lose the compass · −300 score</span>
+        </button>
+      </div>
+      <p class="choice-note">Both ways board the ferry. Only the price differs.</p>
+    </div>
+
+    <!-- end overlay -->
+    <div id="end-overlay" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-story"></p>
+      <div id="end-score"></div>
+      <button id="again-btn" type="button">Play again (R)</button>
+    </div>
+  </div>
+
+  <!-- dialogue bar -->
+  <div id="dialogue-bar">
+    <div id="speaker">BRIM, THE FERRYMAN</div>
+    <div id="dialogue-line">“Lamp's dark, Moss. No light, no sailing — and the ferry leaves at dusk.”</div>
+    <div id="dialogue-hint">click the scene · 1/2 pick objects · Tab + Enter use hotspots</div>
+  </div>
+
+  <!-- inventory strip -->
+  <div id="inventory-bar">
+    <div id="inv-label">PACK</div>
+    <button class="inv-item" id="inv-oil" type="button" data-item="oil">
+      <span class="inv-icon">🛢</span><span class="inv-name">Oil Can</span><span class="inv-key">1</span>
+    </button>
+    <button class="inv-item" id="inv-flint" type="button" data-item="flint">
+      <span class="inv-icon">✦</span><span class="inv-name">Flint Striker</span><span class="inv-key">2</span>
+    </button>
+    <button class="inv-item" id="inv-compass" type="button" data-item="compass" hidden>
+      <span class="inv-icon">🧭</span><span class="inv-name">Brass Compass</span><span class="inv-key">3</span>
+    </button>
+    <div id="inv-status">Nothing in hand — click an object, then click where it belongs.</div>
+  </div>
+
+  <div id="selftest" hidden></div>
+</div>
+
+<script src="src/state.js"></script>
+<script src="src/world.js"></script>
+<script src="src/dialogue.js"></script>
+<script src="src/inventory.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
